@@ -5,17 +5,11 @@
     "baseUrl": "./",
     "paths": {
       "ngx-cnpj-cpf-validator": [
-        "../projects/cnpj-cpf-validator/src/public-api"
+        "../projects/ngx-cnpj-cpf-validator/src/public-api"
       ],
-      "@angular/*": [
-        "./node_modules/@angular/*"
-      ],
-      "rxjs": [
-        "./node_modules/rxjs"
-      ],
-      "rxjs/*": [
-        "./node_modules/rxjs/*"
-      ]
+      "@angular/*": ["./node_modules/@angular/*"],
+      "rxjs": ["./node_modules/rxjs"],
+      "rxjs/*": ["./node_modules/rxjs/*"]
     },
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
@@ -26,10 +20,7 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "es2020",
-    "lib": [
-      "es2018",
-      "dom"
-    ],
+    "lib": ["es2018", "dom"],
     "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
