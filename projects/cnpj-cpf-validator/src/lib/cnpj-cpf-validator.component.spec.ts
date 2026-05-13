@@ -1,4 +1,4 @@
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import {
   CnpjCpfValidator,
   TipoPessoa,
@@ -26,7 +26,7 @@ describe('validaCNPJ', () => {
 
 describe('CnpjCpfValidator', () => {
   it('CPF válido → null', (done) => {
-    const ctrl = new FormControl('529.982.247-25');
+    const ctrl = new UntypedFormControl('529.982.247-25');
     (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toBeNull();
       done();
@@ -34,7 +34,7 @@ describe('CnpjCpfValidator', () => {
   });
 
   it('CPF inválido → cnpjCpfInvalid', (done) => {
-    const ctrl = new FormControl('529.982.247-26');
+    const ctrl = new UntypedFormControl('529.982.247-26');
     (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toEqual({ cnpjCpfInvalid: true });
       done();
@@ -42,7 +42,7 @@ describe('CnpjCpfValidator', () => {
   });
 
   it('CNPJ válido → null', (done) => {
-    const ctrl = new FormControl('11.222.333/0001-81');
+    const ctrl = new UntypedFormControl('11.222.333/0001-81');
     (CnpjCpfValidator(TipoPessoa.PESSOA_JURIDICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toBeNull();
       done();
@@ -50,7 +50,7 @@ describe('CnpjCpfValidator', () => {
   });
 
   it('CNPJ inválido → cnpjCpfInvalid', (done) => {
-    const ctrl = new FormControl('11.222.333/0001-82');
+    const ctrl = new UntypedFormControl('11.222.333/0001-82');
     (CnpjCpfValidator(TipoPessoa.PESSOA_JURIDICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toEqual({ cnpjCpfInvalid: true });
       done();
@@ -58,7 +58,7 @@ describe('CnpjCpfValidator', () => {
   });
 
   it('ctrl vazio → null', (done) => {
-    const ctrl = new FormControl('');
+    const ctrl = new UntypedFormControl('');
     (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toBeNull();
       done();
@@ -66,7 +66,7 @@ describe('CnpjCpfValidator', () => {
   });
 
   it('ctrl disabled → null', (done) => {
-    const ctrl = new FormControl({ value: '529.982.247-25', disabled: true });
+    const ctrl = new UntypedFormControl({ value: '529.982.247-25', disabled: true });
     (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
       expect(r).toBeNull();
       done();

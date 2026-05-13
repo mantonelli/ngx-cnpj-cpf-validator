@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { CnpjCpfValidator, TipoPessoa } from 'ngx-cnpj-cpf-validator';
 
 @Component({
@@ -8,16 +8,16 @@ import { CnpjCpfValidator, TipoPessoa } from 'ngx-cnpj-cpf-validator';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent implements OnInit {
-  public form: FormGroup;
+  public form: UntypedFormGroup;
 
   public ngOnInit(): void {
-    this.form = new FormGroup({
-      cnpj: new FormControl(
+    this.form = new UntypedFormGroup({
+      cnpj: new UntypedFormControl(
         '',
         [],
         [CnpjCpfValidator(TipoPessoa.PESSOA_JURIDICA)]
       ),
-      cpf: new FormControl(
+      cpf: new UntypedFormControl(
         '',
         [],
         [CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)]
@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
     });
   }
 
-  get f(): FormGroup {
+  get f(): UntypedFormGroup {
     return this.form;
   }
 }

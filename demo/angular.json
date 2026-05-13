@@ -110,6 +110,5 @@
         }
       }
     }
-  },
-  "defaultProject": "ngx-cnpf-cpf-validator-demo"
+  }
 }
