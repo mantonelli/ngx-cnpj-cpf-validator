@@ -8,12 +8,13 @@
         p-mask="99.999.999/9999-99"
       ></po-input>
       <div class="po-row">
-        <small
-          class="po-md-12 text-danger"
-          *ngIf="f.get('cnpj').hasError('cnpjCpfInvalid')"
-        >
-          CNPJ inválido
-        </small>
+        @if (f.get('cnpj').hasError('cnpjCpfInvalid')) {
+          <small
+            class="po-md-12 text-danger"
+            >
+            CNPJ inválido
+          </small>
+        }
       </div>
     </div>
     <div class="po-row">
@@ -24,12 +25,13 @@
         p-mask="999.999.999-99"
       ></po-input>
       <div class="po-row">
-        <small
-          class="po-md-12 text-danger"
-          *ngIf="f.get('cpf').hasError('cnpjCpfInvalid')"
-        >
-          CPF inválido
-        </small>
+        @if (f.get('cpf').hasError('cnpjCpfInvalid')) {
+          <small
+            class="po-md-12 text-danger"
+            >
+            CPF inválido
+          </small>
+        }
       </div>
     </div>
   </form>
