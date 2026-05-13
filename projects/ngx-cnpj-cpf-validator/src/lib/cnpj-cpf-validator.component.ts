@@ -11,7 +11,7 @@ export enum TipoPessoa {
 }
 
 export function CnpjCpfValidator(tipoPessoa: TipoPessoa): AsyncValidatorFn {
-  return (control: AbstractControl): Observable<ValidationErrors> => {
+  return (control: AbstractControl): Observable<ValidationErrors | null> => {
     if (control.disabled || !control.value) {
       return of(null);
     }
@@ -123,19 +123,14 @@ export function validaCPF(cpf: string): boolean {
 
   let numero: number = 0;
   let caracter: string = '';
-  let numeros: string = '0123456789';
   let j: number = 10;
   let somatorio: number = 0;
   let resto: number = 0;
   let digito1: number = 0;
   let digito2: number = 0;
-  let cpfAux: string = '';
-  cpfAux = cpf.substring(0, 9);
+  let cpfAux: string = cpf.substring(0, 9);
   for (let i: number = 0; i < 9; i++) {
     caracter = cpfAux.charAt(i);
-    if (numeros.search(caracter) == -1) {
-      return false;
-    }
     numero = Number(caracter);
     somatorio = somatorio + numero * j;
     j--;
