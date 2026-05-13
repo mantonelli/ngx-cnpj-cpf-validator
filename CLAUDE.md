@@ -26,7 +26,7 @@ cd demo && yarn install && ng serve
 
 Angular 19 workspace configured via `ng-packagr`. Two distinct pieces:
 
-**Library** (`projects/ngx-cnpj-cpf-validator/`) — publishable package (`ngx-cnpj-cpf-validator` on npm). Despite living in a file named `cnpj-cpf-validator.component.ts`, the library has **no Angular components or directives** — it exports only:
+**Library** (`projects/ngx-cnpj-cpf-validator/`) — publishable package (`ngx-cnpj-cpf-validator` on npm). All logic lives in `src/lib/cnpj-cpf-validator.ts` — no Angular components or directives, only:
 - `validaCPF(value: string): boolean` — standalone CPF validation
 - `validaCNPJ(value: string): boolean` — standalone CNPJ validation
 - `CnpjCpfValidator(tipoPessoa: TipoPessoa): AsyncValidatorFn` — Angular reactive forms async validator factory
