@@ -4,7 +4,7 @@ import {
   TipoPessoa,
   validaCNPJ,
   validaCPF,
-} from './cnpj-cpf-validator.component';
+} from './cnpj-cpf-validator';
 
 describe('validaCPF', () => {
   it('válido com máscara', () => expect(validaCPF('529.982.247-25')).toBeTrue());

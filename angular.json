@@ -28,6 +28,15 @@
             "tsConfig": "projects/ngx-cnpj-cpf-validator/tsconfig.spec.json",
             "karmaConfig": "projects/ngx-cnpj-cpf-validator/karma.conf.js"
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/ngx-cnpj-cpf-validator/**/*.ts",
+              "projects/ngx-cnpj-cpf-validator/**/*.html"
+            ]
+          }
         }
       }
     }
