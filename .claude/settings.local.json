@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /home/mantonelli/Sources/Pessoais/ngx-cnpf-cpf-validator status)",
+      "Bash(git -C /home/mantonelli/Sources/Pessoais/ngx-cnpf-cpf-validator check-ignore -v demo/)",
+      "Bash(git -C /home/mantonelli/Sources/Pessoais/ngx-cnpf-cpf-validator diff .gitignore)",
+      "Bash(git -C /home/mantonelli/Sources/Pessoais/ngx-cnpf-cpf-validator ls-files demo/)",
+      "Bash(git -C /home/mantonelli/Sources/Pessoais/ngx-cnpf-cpf-validator ls-files --stage demo)"
+    ]
+  }
+}

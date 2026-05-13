@@ -28,18 +28,6 @@
             "tsConfig": "projects/cnpj-cpf-validator/tsconfig.spec.json",
             "karmaConfig": "projects/cnpj-cpf-validator/karma.conf.js"
           }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "projects/cnpj-cpf-validator/tsconfig.lib.json",
-              "projects/cnpj-cpf-validator/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
         }
       }
     },
