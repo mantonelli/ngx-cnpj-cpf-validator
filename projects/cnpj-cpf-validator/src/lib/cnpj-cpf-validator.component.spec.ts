@@ -1,25 +1,75 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl } from '@angular/forms';
+import {
+  CnpjCpfValidator,
+  TipoPessoa,
+  validaCNPJ,
+  validaCPF,
+} from './cnpj-cpf-validator.component';
 
-import { CnpjCpfValidatorComponent } from './cnpj-cpf-validator.component';
+describe('validaCPF', () => {
+  it('válido com máscara', () => expect(validaCPF('529.982.247-25')).toBeTrue());
+  it('válido sem máscara', () => expect(validaCPF('52998224725')).toBeTrue());
+  it('inválido — todos iguais', () => expect(validaCPF('111.111.111-11')).toBeFalse());
+  it('inválido — dígito errado', () => expect(validaCPF('529.982.247-26')).toBeFalse());
+  it('inválido — tamanho errado', () => expect(validaCPF('1234')).toBeFalse());
+  it('null → false', () => expect(validaCPF(null)).toBeFalse());
+});
 
-describe('CnpjCpfValidatorComponent', () => {
-  let component: CnpjCpfValidatorComponent;
-  let fixture: ComponentFixture<CnpjCpfValidatorComponent>;
+describe('validaCNPJ', () => {
+  it('válido com máscara', () => expect(validaCNPJ('11.222.333/0001-81')).toBeTrue());
+  it('válido sem máscara', () => expect(validaCNPJ('11222333000181')).toBeTrue());
+  it('inválido — todos iguais', () => expect(validaCNPJ('11.111.111/1111-11')).toBeFalse());
+  it('inválido — dígito errado', () => expect(validaCNPJ('11.222.333/0001-82')).toBeFalse());
+  it('inválido — tamanho errado', () => expect(validaCNPJ('1234')).toBeFalse());
+  it('null → false', () => expect(validaCNPJ(null)).toBeFalse());
+});
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ CnpjCpfValidatorComponent ]
-    })
-    .compileComponents();
+describe('CnpjCpfValidator', () => {
+  it('CPF válido → null', (done) => {
+    const ctrl = new FormControl('529.982.247-25');
+    (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toBeNull();
+      done();
+    });
   });
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(CnpjCpfValidatorComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('CPF inválido → cnpjCpfInvalid', (done) => {
+    const ctrl = new FormControl('529.982.247-26');
+    (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toEqual({ cnpjCpfInvalid: true });
+      done();
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('CNPJ válido → null', (done) => {
+    const ctrl = new FormControl('11.222.333/0001-81');
+    (CnpjCpfValidator(TipoPessoa.PESSOA_JURIDICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toBeNull();
+      done();
+    });
+  });
+
+  it('CNPJ inválido → cnpjCpfInvalid', (done) => {
+    const ctrl = new FormControl('11.222.333/0001-82');
+    (CnpjCpfValidator(TipoPessoa.PESSOA_JURIDICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toEqual({ cnpjCpfInvalid: true });
+      done();
+    });
+  });
+
+  it('ctrl vazio → null', (done) => {
+    const ctrl = new FormControl('');
+    (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toBeNull();
+      done();
+    });
+  });
+
+  it('ctrl disabled → null', (done) => {
+    const ctrl = new FormControl({ value: '529.982.247-25', disabled: true });
+    (CnpjCpfValidator(TipoPessoa.PESSOA_FISICA)(ctrl) as any).subscribe((r: any) => {
+      expect(r).toBeNull();
+      done();
+    });
   });
 });

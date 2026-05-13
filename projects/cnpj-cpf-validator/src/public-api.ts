@@ -3,4 +3,3 @@
  */
 
 export * from './lib/cnpj-cpf-validator.component';
-export * from './lib/cnpj-cpf-validator.module';

@@ -58,7 +58,7 @@ app.component.ts
 ```javascript
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { CnpjCpfValidator, TipoPessoa } from 'cnpj-cpf-validator';
+import { CnpjCpfValidator, TipoPessoa } from 'ngx-cnpj-cpf-validator';
 
 @Component({
   selector: 'app-root',
@@ -100,7 +100,7 @@ app.component.this
 
 ```javascript
 import { Component, OnInit } from '@angular/core';
-import { validaCPF } from 'cnpj-cpf-validator';
+import { validaCPF } from 'ngx-cnpj-cpf-validator';
 
 @Component({
   selector: 'app-valida-cpf', templateUrl: './app.component.html',
