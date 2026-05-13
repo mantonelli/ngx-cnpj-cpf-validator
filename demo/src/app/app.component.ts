@@ -3,9 +3,10 @@ import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { CnpjCpfValidator, TipoPessoa } from 'ngx-cnpj-cpf-validator';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css'],
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    standalone: false
 })
 export class AppComponent implements OnInit {
   public form: UntypedFormGroup;
