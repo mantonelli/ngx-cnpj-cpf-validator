@@ -1,6 +1,6 @@
 {
   "name": "ngx-cnpj-cpf-validator",
-  "version": "17.0.0",
+  "version": "18.0.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/mantonelli/ngx-cnpj-cpf-validator"

@@ -7,12 +7,8 @@ import { PoTemplatesModule } from '@po-ui/ng-templates';
 import { AppComponent } from './app.component';
 import { ValidaCpfComponent } from './valida-cpf/valida-cpf.component';
 import { ValidaCnpjComponent } from './valida-cnpj/valida-cnpj.component';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
-@NgModule({
-  declarations: [AppComponent, ValidaCpfComponent, ValidaCnpjComponent],
-  imports: [BrowserModule, PoModule, ReactiveFormsModule, PoTemplatesModule, HttpClientModule],
-  providers: [],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [AppComponent, ValidaCpfComponent, ValidaCnpjComponent],
+    bootstrap: [AppComponent], imports: [BrowserModule, PoModule, ReactiveFormsModule, PoTemplatesModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule {}
